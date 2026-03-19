@@ -10,7 +10,7 @@ router.post('/login', loginController.login);
 // Ruta para registrar personal del taller
 router.post('/register', registerController.crear);
 
-// 3. Listar personal (GET) - ESTA ES LA QUE NECESITAS
+// 3. Listar personal (GET) 
 router.get('/users', registerController.listar);
 
 

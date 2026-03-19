@@ -6,6 +6,7 @@ const Config = require('./database/config');
 const authRoutes = require('./routes/authRoutes'); // Para Login y Registro
 const motorcycleRoutes = require('./routes/motorcycleRoutes'); // PARA LAS MOTOS
 const customerRoutes = require('./routes/customerRoutes'); // 1. Importar
+const serviceRoutes = require('./routes/serviceRoutes');
 
 require('./database/conexion');
 
@@ -14,10 +15,12 @@ const app = express();
 // Middlewares
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// 2. CONECTAR LAS RUTAS AL SERVIDOR (Los "pasillos")
+// 2. CONECTAR LAS RUTAS AL SERVIDOR
 app.use('/api/auth', authRoutes);         // Ejemplo: http://localhost:4444/api/auth/login
 app.use('/api/motorcycles', motorcycleRoutes); // Ejemplo: http://localhost:4444/api/motorcycles/
+app.use('/api/services', serviceRoutes);
 
 // ... clientes
 app.use('/api/customers', customerRoutes); // 2. Conectar
